@@ -1,0 +1,18 @@
+version: '3'
+
+tasks:
+  build:
+    desc: "Build the Docker image for the API"
+    cmds:
+      - docker build -t venenosa-api .
+
+  run:
+    desc: "Run the API Docker container (no volume)"
+    cmds:
+      - docker run --rm -p 5000:5000 venenosa-api
+
+  run-debug:
+    desc: "Run the API in Docker with source bind-mounted and FLASK_DEBUG=1"
+    cmds:
+      - docker build -t venenosa-api .
+      - docker run --rm -p 5000:5000 -e FLASK_DEBUG=1 -v "${PWD}:/app" venenosa-api
